@@ -1,0 +1,5 @@
+{ "nodes": {
+    "fetch":  { "deps": [],                  "ms": 300 },
+    "score":  { "deps": ["fetch"],           "ms": 500, "failTimes": 1 },
+    "enrich": { "deps": ["fetch"],           "ms": 200 },
+    "report": { "deps": ["score", "enrich"], "ms": 100 } } }
