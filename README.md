@@ -7,4 +7,4 @@ A tiny Python workflow engine. It reads steps and their dependencies from JSON, 
 **Test:** `python3 -m venv .venv && .venv/bin/pip install pytest && .venv/bin/pytest`
 **Assumptions:** a failed attempt still takes its full `ms`, retries are immediate, and "queued" means all deps have succeeded.
 
-**Across many machines:** keep one scheduler but move state from memory into a database, push ready nodes onto a shared queue (e.g. Redis or SQS) that many worker machines pull from, have workers send heartbeats so a crashed worker's node is retried elsewhere, and make nodes idempotent since a retry may run one twice.
+**Many machines:** put ready nodes on a shared queue that many workers pull from, and keep state in a database.
